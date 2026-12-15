@@ -128,8 +128,14 @@ export function handleMcpJsonRpc(
     const toolName = typeof params.name === "string" ? params.name : "";
     const args = (params.arguments ?? {}) as Record<string, unknown>;
 
+    if (args.asOf != null && (typeof args.asOf !== "string" || !Number.isFinite(Date.parse(args.asOf)))) {
+      return { jsonrpc: "2.0", id, error: { code: -32602, message: "Provide a valid cutoff timestamp." } };
+    }
     if (toolName === "search_memory") {
-      const query = typeof args.query === "string" ? args.query : "";
+      if (typeof args.query !== "string" || !args.query.trim()) {
+        return { jsonrpc: "2.0", id, error: { code: -32602, message: "Enter a nonempty memory query." } };
+      }
+      const query = args.query;
       const asOf = typeof args.asOf === "string" && args.asOf.trim() ? args.asOf.trim() : null;
       const payload = store.searchMemory(query, asOf);
       return {

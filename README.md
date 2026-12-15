@@ -19,7 +19,7 @@ Open `http://127.0.0.1:4190` (or configure `PORT` / `LITTLEBIRD_DB`). Click **Re
 
 ```bash
 npm run typecheck    # TypeScript check for client, server, and shared types
-npm test             # 21 integration, bitemporal eval, Feed recheck, Forget, and MCP tests
+npm test             # 25 integration, bitemporal eval, Feed recheck, Forget, and MCP tests
 npm run verify:mcp   # Separate standalone MCP client (stdio + HTTP JSON-RPC 2.0) before & after Forget
 ```
 
@@ -30,20 +30,20 @@ npm run verify:mcp   # Separate standalone MCP client (stdio + HTTP JSON-RPC 2.0
 - **Explicit supersession rules:** Monday's kickoff call approves **`$42/seat`**, Wednesday's email from decision owner Claire Bennett confirms **`$48/seat`**, and Thursday someone reopens an old Monday pitch slide showing **`$42/seat`**. The UI keeps **`$48/seat`** current and explains why the reopened historical slide (`IGNORED_STALE_ARTIFACT`) and casual Slack brainstorming (`IGNORED_CASUAL_MENTION`) did not supersede Claire's confirmation.
 - **Bitemporal "As of Tuesday" cutoff:** `"As of T"` evaluates strictly what Littlebird knew at `T` (`capturedAt <= T AND effectiveAt <= T`). Injecting a Monday memo (`$46/seat`) discovered late on Thursday proves later-discovered sources cannot leak backward into Tuesday's `$42/seat` answer.
 - **Explicit abstention:** Injecting equal-authority `Net-30` (VP Sales) vs `Net-60` (VP Finance) confirmations switches `Billing Terms` to **`CONFLICT_ABSTAIN`** showing both accounts side by side.
-- **Runnable labeled eval suite:** Click **Run Labeled Eval Suite (12 cases)** inside the Decisions screen (or run `npm test`) to inspect all 12 labeled cases (including rejected proposals, mixed rejection+confirmation clauses, conditional proposals, and unclear-wording abstention).
+- **Runnable labeled eval suite:** Click **Run 12 checks** inside the Decisions screen (or run `npm test`) to inspect all 12 labeled cases (including rejected proposals, mixed rejection+confirmation clauses, conditional proposals, and unclear-wording abstention).
 
 ### 2. Feed Approval Recheck
-- Every Feed approval card records exact `claimBindings` (value, decision version, line index, and supporting source IDs) and enforces an atomic `BEGIN IMMEDIATE` recheck on **Approve & Send**.
-- **Untouched stale line:** Edit paragraph 2 (greeting/intro), inject **Rollout Friday → Monday**, and click **Approve & Send** → blocked (`409 STALE_FACT_CONFLICT`, **0 mock sends recorded**). Clicking **Update Stale Claim Line Only** updates only line 4 (`Friday, June 12 → Monday, June 15`) while preserving your manual edits verbatim.
+- Every Feed approval card records exact `claimBindings` (value, decision version, line index, and supporting source IDs) and enforces an atomic `BEGIN IMMEDIATE` recheck on **Approve & send**.
+- **Untouched stale line:** Edit paragraph 2 (greeting/intro), inject **Rollout Friday → Monday**, and click **Approve & send** → blocked (`409 STALE_FACT_CONFLICT`, **0 mock sends recorded**). Clicking **Update date only** updates only line 4 (`Friday, June 12 → Monday, June 15`) while preserving your manual edits verbatim.
 - **User edited the stale line directly:** Edit line 4 itself before the owner moves rollout to Monday → blocked (`409 STALE_LINE_CONFLICT`, **0 mock sends**); blind auto-patch refuses to overwrite your text and presents both versions plus a manual conflict editor.
 - **Noise resistance:** Capturing an unrelated `#brand-assets` SVG upload leaves pending approval cards ready and unblocked.
 
 ### 3. Forget Preview & Real Local MCP Verification
-- Select **Pricing Side-Channel Segment (14:18–14:24 UTC)** (containing a confidential `15% side-letter discount` alongside `250 seats`) and click **Preview Forget Impact** (bound by an immutable `planHash`).
+- Select **Pricing Side-Channel Segment (14:18–14:24 UTC)** (containing a confidential `15% side-letter discount` alongside `250 seats`) and click **Preview impact** (bound by an immutable `planHash`).
 - Preview clearly distinguishes:
   - **Facts losing all support** (`15% side-letter discount` → purged),
   - **Facts retained via independent support** (`250 seats`, `$48/seat` → kept via remaining sources),
   - **Dependent pending Feed drafts** (`Side-Letter Concession Terms` → flagged & send-blocked),
-  - **Retained Project Summary** (rebuilt from remaining sources — clicking **Rebuild Summary Now** afterward never brings forgotten text back), and
+  - **Retained Project Summary** (rebuilt from remaining sources — clicking **Rebuild summary** afterward never brings forgotten text back), and
   - **Already-sent external emails** (`Mid-Week Executive Summary` → explicitly marked external/immutable).
 - **Real Local MCP Tool (`search_memory`):** Exposed over both **HTTP JSON-RPC 2.0 (`POST /mcp`)** and **standalone stdio (`npm run mcp:stdio`)**. Verify before and after deletion via the in-app **Verify Chat + MCP** inspector or from a separate OS process via `npm run verify:mcp`.

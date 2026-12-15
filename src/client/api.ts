@@ -158,7 +158,10 @@ export async function mcpSearchMemoryApi(
     method: "POST",
     body: JSON.stringify(rpcRequest)
   });
-  const payload = rpcResponse.result?.structuredContent as SearchMemoryResponse;
+  if (!rpcResponse.result?.structuredContent) {
+    throw new Error(rpcResponse.error?.message ?? "Memory search did not return any data.");
+  }
+  const payload = rpcResponse.result.structuredContent as SearchMemoryResponse;
   return { rpcRequest, rpcResponse, payload };
 }
 

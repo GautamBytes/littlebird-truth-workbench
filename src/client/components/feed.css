@@ -1,0 +1,216 @@
+.lb-feed {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.lf-row,
+.lf-actions,
+.lf-compare {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.lf-row {
+  justify-content: space-between;
+}
+.lf-head {
+  margin-bottom: 19px;
+}
+.lb-feed .btn,
+.lb-feed select {
+  border-radius: 99px;
+  font-size: 13px;
+  padding: 9px 15px;
+}
+.lb-feed select {
+  max-width: 230px;
+  text-overflow: ellipsis;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  font-family: inherit;
+}
+.lf-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(330px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.lf-letter.panel,
+.lf-checks.panel {
+  padding: 21px 24px;
+  border-radius: 19px;
+}
+.lb-feed h3 {
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.4;
+  letter-spacing: -0.45px;
+  margin: 0;
+}
+.lf-recipient {
+  font-size: 13px;
+  padding-bottom: 14px;
+  margin-bottom: 15px;
+  border-bottom: 1px solid var(--border);
+}
+.lf-body {
+  margin: 13px 0 18px;
+  display: grid;
+  gap: 4px;
+}
+.lf-line {
+  border-radius: 7px;
+  position: relative;
+  margin: 0 -7px;
+  padding: 5px 7px;
+}
+.lf-line textarea {
+  display: block;
+  width: 100%;
+  field-sizing: content;
+  font: 400 14px/1.52 var(--font-sans);
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  resize: none;
+  min-height: 22px;
+}
+@supports not (field-sizing: content) {
+  .lf-line textarea {
+    min-height: 46px;
+  }
+}
+.lf-line:focus-within {
+  outline: 1px solid var(--accent);
+}
+.lf-line textarea:focus {
+  outline: 0;
+}
+.lf-line:hover {
+  background: var(--surface-subtle);
+}
+.lf-line.lf-urgent {
+  background: var(--amber-soft);
+  color: var(--amber);
+  box-shadow: inset 3px 0 var(--amber);
+}
+.lf-line.lf-edited {
+  background: var(--green-soft);
+  color: var(--green);
+  padding-right: 78px;
+}
+.lf-line small {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: 600;
+  font-size: 12px;
+}
+.lf-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+.lf-muted {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin: 7px 0 13px;
+}
+.lf-fact {
+  border-top: 1px solid var(--border);
+  padding: 12px 0;
+  font-size: 14px;
+}
+.lf-fact b {
+  color: var(--green);
+  font-weight: 600;
+}
+.lf-note {
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--green);
+  background: var(--green-soft);
+  font-weight: 600;
+}
+.lf-note.danger {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+.lf-diff {
+  padding: 16px;
+  background: var(--amber-soft);
+  border-radius: 13px;
+  margin: 10px 0 15px;
+  font-size: 14px;
+}
+.lf-diff strong {
+  color: var(--amber);
+}
+.lf-compare {
+  margin: 13px 0;
+  font-size: 16px;
+  justify-content: space-between;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+.lf-compare del {
+  color: var(--danger);
+}
+.lf-compare b {
+  color: var(--green);
+}
+.lf-diff p {
+  line-height: 1.5;
+  font-size: 13px;
+}
+.lf-diff small {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 12px;
+  margin: 5px 0;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.lf-diff label {
+  display: block;
+  padding-top: 14px;
+}
+.lf-detail {
+  margin-top: 15px;
+  font-size: 13px;
+}
+.lf-detail summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lf-note,
+  .lf-diff {
+    animation: lf-fade 0.27s ease-out;
+  }
+  @keyframes lf-fade {
+    from {
+      opacity: 0.1;
+      transform: translateY(5px);
+    }
+  }
+}
+@media (max-width: 950px) {
+  .lf-layout {
+    grid-template-columns: 1fr;
+  }
+  .lf-letter.panel,
+  .lf-checks.panel {
+    padding: 16px;
+  }
+  .lf-actions {
+    max-width: 100%;
+  }
+  .lb-feed select {
+    max-width: min(220px, 100%);
+  }
+}
