@@ -1,5 +1,7 @@
 # Littlebird Truth Workbench
 
+[Watch the 2:52 demo](https://drive.google.com/file/d/1Fg4k24CPvmwEQkbEcznu-egSclt6kazF/view)
+
 An **independent Littlebird-inspired local prototype** exploring one core problem: *work changes across meetings, email, chat, and reopened tabs—an assistant that follows through has to know which facts are still true before it acts, and show what happens when a source is forgotten.*
 
 Everything runs strictly locally on **Node.js 22+** with `node:sqlite` (WAL mode + `BEGIN IMMEDIATE` atomic transactions), a mock email sender, locally bundled fonts (**Inter** and **JetBrains Mono**, SIL OFL licenses in [docs/licenses/](docs/licenses/)), and a real local **Model Context Protocol (MCP)** JSON-RPC 2.0 server (`POST /mcp` and stdio `dist/server/server/mcpStdio.js`). **All meetings, emails, chats, slides, and client renewal records are synthetic demo fixtures**—nothing makes live API calls or sends real emails.
@@ -13,7 +15,7 @@ npm run build
 npm start
 ```
 
-Open `http://127.0.0.1:4190` (or configure `PORT` / `LITTLEBIRD_DB`). Click **Reset Demo** in the top bar at any time to restore the synthetic **Acme Corp Q3 Enterprise Renewal** workspace. For a repeatable 75–90 second local screen recording script, see [docs/demo-recording-runbook.md](docs/demo-recording-runbook.md).
+Open `http://127.0.0.1:4190` (or configure `PORT` / `LITTLEBIRD_DB`). Click **Reset Demo** in the top bar at any time to restore the synthetic **Acme Corp Q3 Enterprise Renewal** workspace. See [local verification steps](docs/local-verification.md).
 
 ### Verification Commands
 
